@@ -1,0 +1,13 @@
+[package]
+name = "void-stage"
+description = "The port every site-generator stage interpreter implements: program and budget in, output or a typed error out"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

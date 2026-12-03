@@ -1,0 +1,31 @@
+name: Feature request
+description: A new language, target or IR feature.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The engine stays pure (no I/O, clock, randomness or environment), every interpreter stops at its budget, and
+        sizes are integers. Ideas that fit those rules are very welcome.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - A new language (interpreter)
+        - A new target
+        - The IR
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like
+      description: For a language, link its specification and a reference implementation to compare with.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered

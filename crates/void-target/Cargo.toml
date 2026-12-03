@@ -1,0 +1,16 @@
+[package]
+name = "void-target"
+description = "A site generator's target port: the checked IR in, files out, and the conformance suite every target passes"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+void-ir.workspace = true
+void-sexpr.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,20 @@
+[package]
+name = "void-picture"
+description = "The svg and png targets: each page drawn as boxes and bars, as a vector and as pixels"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+png.workspace = true
+void-ir.workspace = true
+void-sprite.workspace = true
+void-target.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

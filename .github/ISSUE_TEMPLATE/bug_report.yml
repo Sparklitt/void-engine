@@ -1,0 +1,37 @@
+name: Bug report
+description: An interpreter, the IR or a target did something wrong or unexpected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Found a security problem (a crafted program or file that escapes its budget, crashes, or writes outside the
+        output folder)? Don't open an issue: report it privately as described in
+        [SECURITY.md](../blob/main/SECURITY.md).
+  - type: input
+    id: crate
+    attributes:
+      label: Crate
+      placeholder: "void-befunge"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The program or input you gave, what you expected, and what the crate did instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: What the reference does
+      description: For an interpreter, what the language's reference implementation prints for the same program.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The crate version or the commit you built from.
+      placeholder: "0.1.0"
+    validations:
+      required: true

@@ -1,0 +1,29 @@
+# Every crate is pure: no files, clock, environment, processes, network or threads. Clippy reads the
+# nearest clippy.toml above a crate, so this one covers every crate.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-print-in-tests = true
+too-many-lines-threshold = 60
+disallowed-types = [
+  { path = "std::fs::File", reason = "the core does no I/O" },
+  { path = "std::time::Instant", reason = "the core reads no clock" },
+  { path = "std::time::SystemTime", reason = "the core reads no clock" },
+  { path = "std::process::Command", reason = "the core runs no process" },
+  { path = "std::net::TcpStream", reason = "the core does no I/O" },
+  { path = "std::thread::JoinHandle", reason = "the core is single-threaded and deterministic" },
+  { path = "std::collections::HashMap", reason = "a hash map's order changes between runs: use BTreeMap, same bytes" },
+  { path = "std::collections::HashSet", reason = "a hash set's order changes between runs: use BTreeSet, same bytes" },
+]
+disallowed-methods = [
+  { path = "std::fs::read", reason = "the core does no I/O" },
+  { path = "std::fs::read_to_string", reason = "the core does no I/O" },
+  { path = "std::fs::write", reason = "the core does no I/O" },
+  { path = "std::fs::read_dir", reason = "the core does no I/O" },
+  { path = "std::env::var", reason = "the core reads no environment" },
+  { path = "std::env::vars", reason = "the core reads no environment" },
+  { path = "std::env::args", reason = "the core reads no environment" },
+  { path = "std::time::SystemTime::now", reason = "the core reads no clock" },
+  { path = "std::time::Instant::now", reason = "the core reads no clock" },
+  { path = "std::thread::spawn", reason = "the core is single-threaded and deterministic" },
+]

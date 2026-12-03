@@ -1,0 +1,18 @@
+[package]
+name = "void-render"
+description = "Renders a page of the IR, read from its S-expressions, to HTML"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+void-ir.workspace = true
+void-sexpr.workspace = true
+void-target.workspace = true
+
+[lints]
+workspace = true

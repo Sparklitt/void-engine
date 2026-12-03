@@ -1,0 +1,1 @@
+(obj ("behaviour" "/assets/behaviour-0123456789abcdef.js") ("dir" "rtl") ("locales" (vec "en" "es" "ja")) ("script" "/assets/runtime-0123456789abcdef.js") ("stylesheet" "/assets/style-0123456789abcdef.css") ("themes" (vec "void" "parchment")))

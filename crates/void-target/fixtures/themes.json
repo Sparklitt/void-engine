@@ -1,0 +1,24 @@
+{
+  "parchment": {
+    "color-accent": { "color": "#a3201b" },
+    "color-accent-2": { "color": "#1f4e79" },
+    "color-bg": { "color": "#efe2c6" },
+    "color-ink": { "color": "#2a1d10" },
+    "color-ink-muted": { "color": "#6b5438" },
+    "font-mono": { "font": "'Courier Prime', 'Courier New', monospace" },
+    "motion-fast-ms": { "ms": 160 },
+    "radius-px": { "px": 2 },
+    "space-ratio": { "ratio": "4/3" }
+  },
+  "void": {
+    "color-accent": { "color": "#d24bff" },
+    "color-accent-2": { "color": "#4aa8ff" },
+    "color-bg": { "color": "#07060d" },
+    "color-ink": { "color": "#ecebf5" },
+    "color-ink-muted": { "color": "#a7a3c2" },
+    "font-mono": { "font": "'JetBrains Mono', 'Courier New', monospace" },
+    "motion-fast-ms": { "ms": 120 },
+    "radius-px": { "px": 4 },
+    "space-ratio": { "ratio": "5/4" }
+  }
+}

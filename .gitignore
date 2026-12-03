@@ -1,0 +1,7 @@
+# Build output (cargo); never tracked.
+/target/
+# Python bytecode: the scripts run with `python3 -I -B`; never tracked.
+__pycache__/
+*.pyc
+# Local-only Claude Code settings (may hold machine paths).
+.claude/settings.local.json

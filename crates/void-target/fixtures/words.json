@@ -1,0 +1,30 @@
+{
+  "en": {
+    "brag": "Built with <24> languages & \"no\" regrets",
+    "error-line": "Nothing here.",
+    "error-title": "Lost in the void",
+    "field-invalid": "At least 3 characters, please.",
+    "field-label": "Your e-mail",
+    "hero-cat": "a cat",
+    "hero-compiled": "Compiled ∅ → 虚無",
+    "hero-cta": "Enter \"now\"",
+    "log-success": "Done.",
+    "news-line": "title (count)",
+    "send-label": "Send",
+    "site-name": "VOID.brr"
+  },
+  "ar": {
+    "brag": "مبني بـ 24 لغة",
+    "error-line": "لا شيء هنا.",
+    "error-title": "ضائع في الفراغ",
+    "field-invalid": "ثلاثة أحرف على الأقل.",
+    "field-label": "بريدك",
+    "hero-cat": "قطة",
+    "hero-compiled": "مُجمَّع",
+    "hero-cta": "ادخل",
+    "log-success": "تم.",
+    "news-line": "title (count)",
+    "send-label": "أرسل",
+    "site-name": "VOID.brr"
+  }
+}

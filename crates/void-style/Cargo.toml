@@ -1,0 +1,15 @@
+[package]
+name = "void-style"
+description = "Writes the stylesheet: each theme's tokens as custom properties, the computed tokens, then the base rules"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+void-ir.workspace = true
+
+[lints]
+workspace = true

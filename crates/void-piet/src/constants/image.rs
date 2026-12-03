@@ -1,0 +1,43 @@
+/// Hues and lightnesses in their cycles.
+pub const HUES: usize = 6;
+
+/// Lightnesses in their cycle (light, normal, dark).
+pub const LIGHTS: usize = 3;
+
+/// The eighteen colours of the specification by lightness (light, normal, dark), then hue (red, yellow, green,
+/// cyan, blue, magenta).
+pub(crate) const COLOURS: [[[u8; RGB]; HUES]; LIGHTS] = [
+    [
+        [0xFF, 0xC0, 0xC0],
+        [0xFF, 0xFF, 0xC0],
+        [0xC0, 0xFF, 0xC0],
+        [0xC0, 0xFF, 0xFF],
+        [0xC0, 0xC0, 0xFF],
+        [0xFF, 0xC0, 0xFF],
+    ],
+    [
+        [0xFF, 0x00, 0x00],
+        [0xFF, 0xFF, 0x00],
+        [0x00, 0xFF, 0x00],
+        [0x00, 0xFF, 0xFF],
+        [0x00, 0x00, 0xFF],
+        [0xFF, 0x00, 0xFF],
+    ],
+    [
+        [0xC0, 0x00, 0x00],
+        [0xC0, 0xC0, 0x00],
+        [0x00, 0xC0, 0x00],
+        [0x00, 0xC0, 0xC0],
+        [0x00, 0x00, 0xC0],
+        [0xC0, 0x00, 0xC0],
+    ],
+];
+
+/// Bytes of an RGB pixel.
+pub(crate) const RGB: usize = 3;
+
+/// Bytes of an RGBA pixel.
+pub(crate) const RGBA: usize = 4;
+
+/// White codels: blocks the pointer slides through.
+pub(crate) const WHITE: [u8; RGB] = [0xFF, 0xFF, 0xFF];

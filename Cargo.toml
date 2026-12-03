@@ -1,0 +1,75 @@
+# The VOID engine: a static site's model, its stages' interpreters and its targets, all pure
+# (clippy.toml bans I/O, clock and environment in every crate).
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+png = "0.18.1"
+void-apl = { path = "crates/void-apl", version = "0.1.0" }
+void-arnoldc = { path = "crates/void-arnoldc", version = "0.1.0" }
+void-automaton = { path = "crates/void-automaton", version = "0.1.0" }
+void-befunge = { path = "crates/void-befunge", version = "0.1.0" }
+void-chicken = { path = "crates/void-chicken", version = "0.1.0" }
+void-emojicode = { path = "crates/void-emojicode", version = "0.1.0" }
+void-forth = { path = "crates/void-forth", version = "0.1.0" }
+void-intercal = { path = "crates/void-intercal", version = "0.1.0" }
+void-ir = { path = "crates/void-ir", version = "0.1.0" }
+void-lolcode = { path = "crates/void-lolcode", version = "0.1.0" }
+void-malbolge = { path = "crates/void-malbolge", version = "0.1.0" }
+void-omgrofl = { path = "crates/void-omgrofl", version = "0.1.0" }
+void-picture = { path = "crates/void-picture", version = "0.1.0" }
+void-piet = { path = "crates/void-piet", version = "0.1.0" }
+void-qr = { path = "crates/void-qr", version = "0.1.0" }
+void-raster = { path = "crates/void-raster", version = "0.1.0" }
+void-render = { path = "crates/void-render", version = "0.1.0" }
+void-sexpr = { path = "crates/void-sexpr", version = "0.1.0" }
+void-shakespeare = { path = "crates/void-shakespeare", version = "0.1.0" }
+void-sprite = { path = "crates/void-sprite", version = "0.1.0" }
+void-stage = { path = "crates/void-stage", version = "0.1.0" }
+void-style = { path = "crates/void-style", version = "0.1.0" }
+void-svg = { path = "crates/void-svg", version = "0.1.0" }
+void-target = { path = "crates/void-target", version = "0.1.0" }
+void-thue = { path = "crates/void-thue", version = "0.1.0" }
+void-unlambda = { path = "crates/void-unlambda", version = "0.1.0" }
+void-wenyan = { path = "crates/void-wenyan", version = "0.1.0" }
+void-whitespace = { path = "crates/void-whitespace", version = "0.1.0" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+dbg_macro = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+# Sizes and ratios are integers and exact fractions.
+float_arithmetic = "deny"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+module_name_repetitions = "allow"
+
+# Debug builds keep line tables only and dependencies none: a smaller target/.
+[profile.dev]
+debug = "line-tables-only"
+
+# Dependencies are optimised even in debug builds, so tests over them run fast.
+[profile.dev.package."*"]
+debug = false
+opt-level = 2

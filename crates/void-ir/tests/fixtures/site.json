@@ -1,0 +1,570 @@
+{
+  "routes": [
+    {
+      "page": "home",
+      "path": "/"
+    },
+    {
+      "page": "missing",
+      "path": "/not-found/"
+    }
+  ],
+  "pages": {
+    "home": {
+      "title": {
+        "id": "site-name"
+      },
+      "body": [
+        {
+          "component": {
+            "kind": "hero",
+            "props": {
+              "cta": {
+                "message": {
+                  "id": "hero-cta"
+                }
+              },
+              "accent": {
+                "token": "color-accent"
+              },
+              "count": {
+                "int": 24
+              },
+              "scale": {
+                "ratio": "5/4"
+              },
+              "glitch": {
+                "bool": true
+              },
+              "icon": {
+                "icon": "void"
+              },
+              "explore": {
+                "route": "missing"
+              }
+            },
+            "children": [
+              {
+                "text": {
+                  "id": "hero-compiled",
+                  "args": {
+                    "languages": {
+                      "int": 24
+                    },
+                    "formats": {
+                      "int": 10
+                    }
+                  }
+                }
+              }
+            ],
+            "slots": {
+              "aside": [
+                {
+                  "component": {
+                    "kind": "home",
+                    "props": {
+                      "to": {
+                        "route": "home"
+                      }
+                    },
+                    "children": [
+                      {
+                        "text": {
+                          "id": "error-title"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": {
+            "id": "brag",
+            "args": {
+              "sense": {
+                "message": "hero-cat"
+              },
+              "languages": {
+                "int": 24
+              }
+            }
+          }
+        },
+        {
+          "component": {
+            "kind": "signup",
+            "props": {
+              "action": {
+                "endpoint": "join"
+              }
+            },
+            "children": [
+              {
+                "component": {
+                  "kind": "field",
+                  "props": {
+                    "label": {
+                      "message": {
+                        "id": "field-label"
+                      }
+                    },
+                    "required": {
+                      "bool": true
+                    },
+                    "min-length": {
+                      "int": 3
+                    },
+                    "max-length": {
+                      "int": 64
+                    },
+                    "invalid": {
+                      "message": {
+                        "id": "field-invalid"
+                      }
+                    }
+                  },
+                  "ref": "email"
+                }
+              },
+              {
+                "component": {
+                  "kind": "send",
+                  "props": {
+                    "submit": {
+                      "bool": true
+                    }
+                  },
+                  "children": [
+                    {
+                      "text": {
+                        "id": "send-label"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "ref": "signup",
+            "on": {
+              "submit": [
+                {
+                  "validate": "signup"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "component": {
+            "kind": "news",
+            "children": [
+              {
+                "component": {
+                  "kind": "news-item",
+                  "children": [
+                    {
+                      "text": {
+                        "id": "error-line"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "slots": {
+              "item": [
+                {
+                  "component": {
+                    "kind": "news-item",
+                    "children": [
+                      {
+                        "text": {
+                          "id": "news-line",
+                          "args": {
+                            "title": {
+                              "field": "title"
+                            },
+                            "count": {
+                              "field": "count"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "ref": "news",
+            "on": {
+              "load": [
+                {
+                  "fetch": {
+                    "endpoint": "headlines",
+                    "fill": "news"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "component": {
+            "kind": "send",
+            "children": [
+              {
+                "text": {
+                  "id": "send-label"
+                }
+              }
+            ],
+            "on": {
+              "press": [
+                {
+                  "toggle": {
+                    "ref": "news",
+                    "state": "open"
+                  }
+                },
+                {
+                  "set": {
+                    "ref": "news",
+                    "state": "open",
+                    "value": true
+                  }
+                },
+                {
+                  "hide": "email"
+                },
+                {
+                  "show": "email"
+                },
+                {
+                  "submit": "signup"
+                },
+                {
+                  "navigate": "missing"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "missing": {
+      "title": {
+        "id": "error-title"
+      },
+      "body": [
+        {
+          "component": {
+            "kind": "headline",
+            "children": [
+              {
+                "text": {
+                  "id": "error-title"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "text": {
+            "id": "error-line"
+          }
+        },
+        {
+          "component": {
+            "kind": "home",
+            "props": {
+              "to": {
+                "route": "home"
+              },
+              "glitch": {
+                "bool": true
+              }
+            },
+            "children": [
+              {
+                "text": {
+                  "id": "error-title"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "parts": {
+      "title": {
+        "id": "site-name"
+      },
+      "body": [
+        {
+          "slot": "footer"
+        }
+      ]
+    }
+  },
+  "tokens": {
+    "color-accent": {
+      "color": "#d24bff"
+    },
+    "space-base-px": {
+      "px": 16
+    },
+    "space-ratio": {
+      "ratio": "5/4"
+    },
+    "motion-fast-ms": {
+      "ms": 120
+    },
+    "font-mono": {
+      "font": "'JetBrains Mono', monospace"
+    }
+  },
+  "themed": {
+    "void": {
+      "space-1-px": {
+        "px": 20
+      }
+    },
+    "parchment": {
+      "space-1-px": {
+        "px": 21
+      }
+    }
+  },
+  "config": {
+    "theme": "void",
+    "profile": "chaos",
+    "libraries": [
+      "components",
+      "lib/shop"
+    ],
+    "endpoints": {
+      "join": "/api/join",
+      "headlines": "https://example.com/headlines.json?page=1"
+    }
+  },
+  "components": {
+    "footer": {
+      "plain": {
+        "stage": "cue",
+        "component": {
+          "kind": "footer"
+        }
+      },
+      "terminal": {
+        "stage": "cue",
+        "component": {
+          "kind": "footer-terminal",
+          "children": [
+            {
+              "text": {
+                "id": "log-success"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "contracts": {
+    "hero": {
+      "props": {
+        "cta": {
+          "kind": "message",
+          "required": true
+        },
+        "accent": {
+          "kind": "token"
+        },
+        "count": {
+          "kind": "int"
+        },
+        "scale": {
+          "kind": "ratio"
+        },
+        "glitch": {
+          "kind": "bool"
+        },
+        "icon": {
+          "kind": "icon"
+        },
+        "explore": {
+          "kind": "route"
+        }
+      },
+      "slots": {
+        "children": {
+          "text": true,
+          "required": true
+        },
+        "aside": {
+          "kinds": [
+            "home"
+          ]
+        }
+      },
+      "events": [
+        "press"
+      ],
+      "states": {
+        "open": {
+          "initial": false
+        }
+      },
+      "role": "banner",
+      "messages": [
+        "site-name"
+      ]
+    },
+    "home": {
+      "props": {
+        "to": {
+          "kind": "route",
+          "required": true
+        },
+        "glitch": {
+          "kind": "bool"
+        }
+      },
+      "slots": {
+        "children": {
+          "text": true
+        }
+      },
+      "role": "link"
+    },
+    "signup": {
+      "props": {
+        "action": {
+          "kind": "endpoint",
+          "required": true
+        }
+      },
+      "slots": {
+        "children": {
+          "kinds": [
+            "field",
+            "send"
+          ]
+        }
+      },
+      "events": [
+        "submit"
+      ],
+      "role": "form"
+    },
+    "field": {
+      "props": {
+        "label": {
+          "kind": "message",
+          "required": true
+        },
+        "required": {
+          "kind": "bool"
+        },
+        "min-length": {
+          "kind": "int"
+        },
+        "max-length": {
+          "kind": "int"
+        },
+        "invalid": {
+          "kind": "message"
+        }
+      },
+      "role": "textbox"
+    },
+    "send": {
+      "props": {
+        "submit": {
+          "kind": "bool"
+        }
+      },
+      "slots": {
+        "children": {
+          "text": true
+        }
+      },
+      "events": [
+        "press"
+      ],
+      "role": "button"
+    },
+    "news": {
+      "slots": {
+        "children": {
+          "kinds": [
+            "news-item"
+          ]
+        },
+        "item": {
+          "kinds": [
+            "news-item"
+          ],
+          "template": true
+        }
+      },
+      "events": [
+        "load"
+      ],
+      "states": {
+        "open": {
+          "initial": true
+        }
+      },
+      "role": "list"
+    },
+    "news-item": {
+      "slots": {
+        "children": {
+          "text": true
+        }
+      },
+      "role": "listitem"
+    },
+    "headline": {
+      "level": 1,
+      "slots": {
+        "children": {
+          "text": true
+        }
+      },
+      "role": "heading"
+    },
+    "footer": {
+      "role": "contentinfo"
+    },
+    "footer-terminal": {
+      "slots": {
+        "children": {
+          "text": true
+        }
+      },
+      "role": "contentinfo"
+    }
+  },
+  "icons": {
+    "void": {
+      "glyph": "∅"
+    },
+    "star": {
+      "svg": "<path d=\"M0 0h1v1z\"/>"
+    }
+  },
+  "log": [
+    {
+      "id": "log-void"
+    },
+    {
+      "id": "log-success"
+    }
+  ]
+}

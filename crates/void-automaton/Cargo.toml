@@ -1,0 +1,14 @@
+[package]
+name = "void-automaton"
+description = "An elementary cellular automaton (Rule 110) machine behind void-stage's interpreter port"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+void-stage.workspace = true
+
+[lints]
+workspace = true

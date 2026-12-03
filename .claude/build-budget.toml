@@ -1,0 +1,30 @@
+# The engine's build budgets, checked by scripts/build-budget.py: the core stays small (serde is its one dependency
+# family), any compile within 2 GiB, a one-file rebuild of a crate within 5 s.
+
+[[budget]]
+package = "void-ir"
+crate_ceiling = 12
+own = ["crates/"]
+peak_rss_mib = 2048
+rebuilds = [{ touch = "crates/void-ir/src/lib.rs", budget_ms = 5000 }]
+
+[[budget]]
+package = "void-stage"
+crate_ceiling = 4
+own = ["crates/"]
+peak_rss_mib = 2048
+rebuilds = [{ touch = "crates/void-stage/src/lib.rs", budget_ms = 5000 }]
+
+[[budget]]
+package = "void-sexpr"
+crate_ceiling = 12
+own = ["crates/"]
+peak_rss_mib = 2048
+rebuilds = [{ touch = "crates/void-sexpr/src/lib.rs", budget_ms = 5000 }]
+
+[[budget]]
+package = "void-render"
+crate_ceiling = 16
+own = ["crates/"]
+peak_rss_mib = 2048
+rebuilds = [{ touch = "crates/void-render/src/lib.rs", budget_ms = 5000 }]
